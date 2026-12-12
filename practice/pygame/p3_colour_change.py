@@ -13,4 +13,48 @@ import random
 
 import pygame
 
-# Put the code from the guide here.
+pygame.init()
+screen = pygame.display.set_mode((800, 600))
+pygame.display.set_caption("Exercise P3: Colour Change")
+clock = pygame.time.Clock()
+font = pygame.font.SysFont(None, 36)
+
+# Starting background colour (dark slate)
+bg_colour = (30, 30, 46)
+
+running = True
+while running:
+    # 1. EVENTS
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+        elif event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_SPACE:
+                bg_colour = (
+                    random.randint(0, 255),
+                    random.randint(0, 255),
+                    random.randint(0, 255),
+                )
+            # "Your turn": R / G / B keys
+            elif event.key == pygame.K_r:
+                bg_colour = (255, 0, 0)
+            elif event.key == pygame.K_g:
+                bg_colour = (0, 255, 0)
+            elif event.key == pygame.K_b:
+                bg_colour = (0, 0, 255)
+
+    # 2. DRAW
+    screen.fill(bg_colour)
+
+    # Display current RGB value and key controls
+    label = font.render(
+        f"RGB: {bg_colour}  |  SPACE: Random  |  R / G / B",
+        True,
+        (255, 255, 255),
+    )
+    screen.blit(label, label.get_rect(center=(400, 300)))
+
+    pygame.display.flip()
+    clock.tick(60)
+
+pygame.quit()
